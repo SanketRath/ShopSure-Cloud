@@ -52,3 +52,7 @@ Open the local Vite URL printed in the terminal. The API defaults to http://loca
 - `GET /api/health`
 
 Tests live in `backend/tests` and use pytest.
+
+## Local Docker and Kubernetes demo
+
+For Docker image builds and a local Minikube deployment, follow [KUBERNETES.md](KUBERNETES.md). This setup runs locally and does not publish images or source code.
