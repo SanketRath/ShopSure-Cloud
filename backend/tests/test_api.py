@@ -3,6 +3,8 @@ from fastapi.testclient import TestClient
 
 from app import main
 
+INITIAL_STOCK = {product["id"]: product["stock"] for product in main.PRODUCTS}
+
 
 @pytest.fixture(autouse=True)
 def clean_demo_state():
@@ -11,7 +13,7 @@ def clean_demo_state():
     main.ORDERS.clear()
     main.SESSIONS.clear()
     for product in main.PRODUCTS:
-        product["stock"] = {"p1": 12, "p2": 20, "p3": 8, "p4": 14, "p5": 9, "p6": 6}[product["id"]]
+        product["stock"] = INITIAL_STOCK[product["id"]]
     yield
     main.USERS.clear()
     main.CARTS.clear()
