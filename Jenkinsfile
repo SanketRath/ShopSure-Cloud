@@ -11,6 +11,7 @@ pipeline {
           . .venv/bin/activate
           pip install -r backend/requirements.txt
           cd backend
+          export PYTHONPATH="$PWD"
           pytest -q --junitxml=test-results.xml tests
         '''
       }
