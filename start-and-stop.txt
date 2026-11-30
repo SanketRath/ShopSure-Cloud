@@ -1,0 +1,40 @@
+run the network command
+
+    docker network create shopsure-net
+
+    
+
+mapping of the ports
+
+    docker run -d --name shopsure-backend `
+    --network shopsure-net `
+    --network-alias shopsure-backend `
+    -p 8000:8000 `
+    shopsure-backend:1.0
+
+    docker run -d --name shopsure-frontend `
+    --network shopsure-net `
+    -p 5173:80 `
+    shopsure-frontend:1.0
+
+
+
+start-the-pods
+    1. Start docker Desktop first
+    then:
+
+    cd "C:\Users\Hp\Desktop\ShopSure-Cloud"
+    minikube start --driver=docker
+    kubectl apply -f .\k8s\shopsure.yaml
+    kubectl get pods
+
+    copy the URL from docker Desktop
+    then
+
+    minikube service shopsure-frontend --url <linkhere>
+
+
+stop-the-pods
+    cd "C:\Users\Hp\Desktop\ShopSure-Cloud"
+    kubectl delete -f .\k8s\shopsure.yaml
+    minikube stop
