@@ -9,3 +9,14 @@ dist/
 .env.*
 !.env.example
 start-and-stop-txt
+
+# Terraform working data and local state
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.logoverride.tfoverride.tf.json*_override.tf*_override.tf.json*.tfvars!*.tfvars.example.venv-ci/
+
+# Terraform-generated SSH key
+*.pem
+

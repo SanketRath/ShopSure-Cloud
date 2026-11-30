@@ -56,3 +56,21 @@ Tests live in `backend/tests` and use pytest.
 ## Local Docker and Kubernetes demo
 
 For Docker image builds and a local Minikube deployment, follow [KUBERNETES.md](KUBERNETES.md). This setup runs locally and does not publish images or source code.
+
+## Jenkins and Terraform EC2 demo
+
+The assignment pipeline runs on a temporary Ubuntu EC2 instance. Terraform provisions the instance, security group, and SSH key. The EC2 startup script installs Jenkins, Java, and Docker. Jenkins reads this repository's `Jenkinsfile`, runs the backend tests, builds the frontend and backend images, runs the containers on EC2, and checks the API health endpoint.
+
+### Before provisioning
+
+1. Configure AWS credentials locally for Terraform. Do not put AWS access keys in this repository.
+2. Copy `terraform/terraform.tfvars.example` to `terraform/terraform.tfvars` and replace `admin_cidr` with your public IPv4 address followed by `/32`.
+3. From the `terraform` directory run `terraform init`, `terraform plan`, and `terraform apply`.
+4. Open the Jenkins URL from Terraform's outputs. Finish Jenkins setup, then create a Pipeline job using **Pipeline script from SCM**, this repository, the `main` branch, and script path `Jenkinsfile`.
+5. Run **Build Now**. Jenkins also polls the repository for changes about every two minutes.
+6. After collecting evidence, run `terraform destroy` from the same directory and confirm that the EC2 instance is terminated.
+
+Terraform state, generated SSH keys, and `.tfvars` files are excluded from Git. Keep them private and do not commit them.
+
+The separate [KUBERNETES.md](KUBERNETES.md) guide describes the local Minikube demonstration.
+
