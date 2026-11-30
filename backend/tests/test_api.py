@@ -46,7 +46,7 @@ def test_health_and_product_routes(client):
     search = client.get("/api/products", params={"q": "backpack"})
     assert [product["id"] for product in search.json()] == ["p1"]
     category = client.get("/api/products", params={"category": "Kitchen"})
-    assert {product["id"] for product in category.json()} == {"p2", "p6"}
+    assert {product["id"] for product in category.json()} == {"p2", "p6", "p13"}
 
     assert client.get("/api/products/p1").json()["name"] == "Everyday Backpack"
     assert client.get("/api/products/missing").status_code == 404
